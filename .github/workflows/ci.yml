@@ -4,6 +4,7 @@ name: CI - Tests et SonarQube
 on:
   push:
     branches: [main]
+
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
@@ -18,23 +19,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Récupération du code
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
+      # 2. Installation de Python
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
 
+      # 3. Installation sécurisée des dépendances
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install --only-binary :all: -r requirements.txt
-          python -m pip install --only-binary :all: pytest pytest-cov
+          python -m pip install --require-hashes --only-binary :all: -r requirements.txt
 
+      # 4. Tests et couverture
       - name: Run tests with coverage
         run: |
           python -m pytest -v \
@@ -43,10 +46,12 @@ jobs:
             --cov-report=term-missing \
             --cov-report=xml:coverage.xml
 
+      # 5. Vérification du rapport
       - name: Verify coverage report
         run: |
           test -f coverage.xml
 
+      # 6. Analyse SonarCloud
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9 # v8.3.0
         env:
