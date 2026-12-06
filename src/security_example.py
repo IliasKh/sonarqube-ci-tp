@@ -1,5 +1,5 @@
 import hashlib 
 def hash_password(password): 
-    return hashlib.md5( 
+    return hashlib.sha512( 
         password.encode("utf-8") 
     ).hexdigest() 
