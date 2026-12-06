@@ -1,14 +1,22 @@
+
 name: CI - Tests et SonarQube
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+
   pull_request:
-    branches: [main]
-    types: [opened, synchronize, reopened]
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   quality-check:
@@ -16,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Récupération du code
+      # 1. Récupération du code source
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
@@ -27,23 +35,32 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
+          cache: "pip"
 
       # 3. Installation des dépendances
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
+          python -m pip install pytest pytest-cov
 
-      # 4. Tests et couverture
+      # 4. Exécution des tests et génération de la couverture
       - name: Run tests with coverage
         run: |
-          python -m pytest -v \
+          python -m pytest \
             --cov=src \
             --cov-branch \
             --cov-report=term-missing \
-            --cov-report=xml:coverage.xml
+            --cov-report=xml:coverage.xml \
+            -v
 
-      # 5. Analyse SonarQube
+      # 5. Vérification du rapport de couverture
+      - name: Verify coverage report
+        run: |
+          test -f coverage.xml
+          echo "Coverage report generated successfully."
+
+      # 6. Analyse SonarQube
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v8.3.0
         env:
