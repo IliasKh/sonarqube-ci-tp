@@ -29,8 +29,6 @@ def loyalty_discount(subtotal, points):
         return subtotal * 0.05
 
     return 0.0 
- 
- 
 def final_amount(subtotal, points=0, express=False): 
     if subtotal > 0: 
         discount = loyalty_discount(subtotal, points) 
@@ -41,8 +39,6 @@ def final_amount(subtotal, points=0, express=False):
     total = subtotal - discount + delivery 
  
     return round(total, 2) 
- 
- 
 def order_summary(subtotal, points=0, express=False): 
     total = final_amount(subtotal, points, express) 
  

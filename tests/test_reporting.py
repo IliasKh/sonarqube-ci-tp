@@ -4,9 +4,7 @@ shipping_cost,
 loyalty_discount, 
 final_amount, 
     order_summary, 
-) 
- 
- 
+)  
 @pytest.mark.parametrize( 
     "subtotal, express, expected", 
     [ 
@@ -18,13 +16,9 @@ final_amount,
 ) 
 def test_shipping_cost(subtotal, express, expected): 
     assert shipping_cost(subtotal, express) == expected 
- 
- 
 def test_shipping_negative_amount(): 
     with pytest.raises(ValueError): 
         shipping_cost(-10) 
- 
- 
 @pytest.mark.parametrize( 
     "points, expected", 
     [ 
@@ -36,24 +30,16 @@ def test_shipping_negative_amount():
 ) 
 def test_loyalty_discount(points, expected): 
     assert loyalty_discount(100, points) == expected 
- 
- 
 def test_loyalty_negative_amount(): 
     with pytest.raises(ValueError): 
         loyalty_discount(-10, 0) 
- 
- 
 def test_loyalty_negative_points(): 
     with pytest.raises(ValueError): 
         loyalty_discount(100, -1) 
- 
- 
 def test_final_amount(): 
     assert final_amount(100, points=100) == 90.0 
     assert final_amount(0) == 10.0 
-    assert final_amount(10, express=True) == 25.0 
- 
- 
+    assert final_amount(10, express=True) == 25.0  
 @pytest.mark.parametrize( 
     "subtotal, points, express, category", 
     [ 

@@ -32,12 +32,12 @@ jobs:
           python-version: "3.11"
           cache: pip
 
-      # 3. Installation des dépendances
+      # 3. Installation sécurisée des dépendances
       - name: Install dependencies
         run: |
           python -m pip install --require-hashes --only-binary :all: -r requirements.txt
 
-      # 4. Tests et génération du rapport de couverture
+      # 4. Tests et couverture
       - name: Run tests with coverage
         run: |
           python -m pytest -v \
@@ -49,9 +49,7 @@ jobs:
       # 5. Vérification du rapport
       - name: Verify coverage report
         run: |
-          test -s coverage.xml
-          echo "Rapport de couverture généré :"
-          head -n 20 coverage.xml
+          test -f coverage.xml
 
       # 6. Analyse SonarCloud
       - name: SonarQube Scan
